@@ -208,7 +208,11 @@ def login():
     if not user or not user.check_password(data['password']):
         return jsonify({'error': 'Invalid username or password'}), 401
     
+
     access_token = create_access_token(identity=str(user.id))
+=======
+    access_token = create_access_token(identity=user.id)
+
     
     return jsonify({
         'message': 'Login successful',
@@ -221,7 +225,11 @@ def login():
 @jwt_required()
 def get_profile():
     """Get current user profile"""
+
     user_id = int(get_jwt_identity())
+
+    user_id = get_jwt_identity()
+ 
     user = User.query.get(user_id)
     
     if not user:
@@ -236,7 +244,11 @@ def get_profile():
 @jwt_required()
 def get_todos():
     """Get all todos for current user with filtering and sorting"""
+
     user_id = int(get_jwt_identity())
+
+    user_id = get_jwt_identity()
+ 
     
     # Query parameters
     status = request.args.get('status')
@@ -272,7 +284,11 @@ def get_todos():
 @jwt_required()
 def create_todo():
     """Create a new todo"""
+
     user_id = int(get_jwt_identity())
+
+    user_id = get_jwt_identity()
+
     data = request.get_json()
     
     if not data or not data.get('title'):
@@ -297,7 +313,11 @@ def create_todo():
 @jwt_required()
 def get_todo(todo_id):
     """Get a specific todo"""
+
     user_id = int(get_jwt_identity())
+
+    user_id = get_jwt_identity()
+
     todo = Todo.query.filter_by(id=todo_id, user_id=user_id).first()
     
     if not todo:
@@ -310,7 +330,10 @@ def get_todo(todo_id):
 @jwt_required()
 def update_todo(todo_id):
     """Update a todo"""
+
     user_id = int(get_jwt_identity())
+    user_id = get_jwt_identity()
+
     todo = Todo.query.filter_by(id=todo_id, user_id=user_id).first()
     
     if not todo:
@@ -342,7 +365,11 @@ def update_todo(todo_id):
 @jwt_required()
 def delete_todo(todo_id):
     """Delete a todo"""
+
     user_id = int(get_jwt_identity())
+
+    user_id = get_jwt_identity()
+
     todo = Todo.query.filter_by(id=todo_id, user_id=user_id).first()
     
     if not todo:
@@ -360,7 +387,11 @@ def delete_todo(todo_id):
 @jwt_required()
 def create_subtask(todo_id):
     """Create a subtask"""
+
     user_id = int(get_jwt_identity())
+
+    user_id = get_jwt_identity()
+
     todo = Todo.query.filter_by(id=todo_id, user_id=user_id).first()
     
     if not todo:
@@ -382,7 +413,11 @@ def create_subtask(todo_id):
 @jwt_required()
 def update_subtask(subtask_id):
     """Update a subtask"""
+
     user_id = int(get_jwt_identity())
+
+    user_id = get_jwt_identity()
+
     subtask = Subtask.query.join(Todo).filter(Subtask.id == subtask_id, Todo.user_id == user_id).first()
     
     if not subtask:
@@ -404,7 +439,10 @@ def update_subtask(subtask_id):
 @jwt_required()
 def delete_subtask(subtask_id):
     """Delete a subtask"""
+
     user_id = int(get_jwt_identity())
+    user_id = get_jwt_identity()
+
     subtask = Subtask.query.join(Todo).filter(Subtask.id == subtask_id, Todo.user_id == user_id).first()
     
     if not subtask:
@@ -422,8 +460,10 @@ def delete_subtask(subtask_id):
 @jwt_required()
 def get_categories():
     """Get all categories for user"""
+
     user_id = int(get_jwt_identity())
-    categories = Category.query.filter_by(user_id=user_id).all()
+    user_id = get_jwt_identity()
+categories = Category.query.filter_by(user_id=user_id).all()
     
     return jsonify([cat.to_dict() for cat in categories]), 200
 
@@ -432,7 +472,10 @@ def get_categories():
 @jwt_required()
 def create_category():
     """Create a new category"""
+
     user_id = int(get_jwt_identity())
+=======
+    user_id = get_jwt_identity()
     data = request.get_json()
     
     if not data or not data.get('name'):
@@ -454,7 +497,11 @@ def create_category():
 @jwt_required()
 def delete_category(category_id):
     """Delete a category"""
+
     user_id = int(get_jwt_identity())
+=======
+    user_id = get_jwt_identity()
+
     category = Category.query.filter_by(id=category_id, user_id=user_id).first()
     
     if not category:
@@ -472,7 +519,11 @@ def delete_category(category_id):
 @jwt_required()
 def dashboard_analytics():
     """Get dashboard analytics"""
+
     user_id = int(get_jwt_identity())
+=======
+    user_id = get_jwt_identity()
+
     
     todos = Todo.query.filter_by(user_id=user_id).all()
     
